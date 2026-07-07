@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NG Portfolio & Shop - Secure Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-gateway" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-tabs" id="tabsMenu">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+            </div>
+
+            <form id="loginForm">
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign In</button>
+                <div class="switch-view-text">
+                    <span onclick="switchAuthTab('forgot')">Forgot Password?</span>
+                </div>
+            </form>
+
+            <form id="signupForm" style="display: none;">
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Create using valid email" required>
+                </div>
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create strong password" required>
+                </div>
+                <button type="submit" class="auth-btn" style="background-color: #10b981;">Create Account</button>
+            </form>
+
+            <form id="forgotForm" style="display: none;">
+                <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Account Recovery</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Enter your email and we'll send you a link to reset your secure password access.</p>
+                <div class="auth-form-group">
+                    <label>Registered Email</label>
+                    <input type="email" id="forgotEmail" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="auth-btn" style="background-color: #f59e0b;">Send Reset Link</button>
+                <div class="switch-view-text">
+                    Back to <span onclick="switchAuthTab('login')">Login</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="main-website-content">
+        <header>
+            <div class="logo">NG <span>Portfolio</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About & Skills</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><button class="logout-nav-btn" onclick="handleLogout()">Sign Out</button></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </header>
+
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm a <span class="highlight">Software Engineer</span></h1>
+                <p>Building robust backend systems and elegant frontend solutions.</p>
+                <a href="#shop" class="btn">Explore Shop</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>About Me & Skills</h2>
+            <p class="section-sub">Passionate about clean code, scalable architecture, and seamless user experiences.</p>
+            <div class="skills-container">
+                <div class="skill-card"><i class="fab fa-java"></i> <h3>Java</h3></div>
+                <div class="skill-card"><i class="fas fa-leaf"></i> <h3>Spring Boot</h3></div>
+                <div class="skill-card"><i class="fas fa-database"></i> <h3>MySQL</h3></div>
+                <div class="skill-card"><i class="fab fa-html5"></i> <h3>HTML5</h3></div>
+                <div class="skill-card"><i class="fab fa-css3-alt"></i> <h3>CSS3</h3></div>
+                <div class="skill-card"><i class="fab fa-js"></i> <h3>JavaScript</h3></div>
+            </div>
+        </section>
+
+        <section id="shop" class="shop">
+            <h2>Our E-Commerce Features</h2>
+            <p class="section-sub">Explore our top-tier technical products and seamless shopping experience.</p>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="badge">Hot</div>
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500" alt="Product 1">
+                    <h3>Premium Dev Setup Guide</h3>
+                    <p class="price">$29.99</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Premium Dev Setup Guide', 29.99)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="badge">New</div>
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=500" alt="Product 2">
+                    <h3>Spring Boot E-Commerce Core</h3>
+                    <p class="price">$149.00</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Spring Boot E-Commerce Core', 149.00)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="badge">Popular</div>
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500" alt="Product 3">
+                    <h3>Java Masterclass Bundle</h3>
+                    <p class="price">$79.99</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Java Masterclass Bundle', 79.99)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="cart-modal" class="cart-modal">
+            <div class="cart-content">
+                <span class="close-cart" onclick="toggleCart()">&times;</span>
+                <h2>Your Shopping Cart</h2>
+                <div id="cart-items">
+                    <p class="empty-msg">Your cart is empty.</p>
+                </div>
+                <div class="cart-summary">
+                    <h3>Total: <span id="cart-total">$0.00</span></h3>
+                    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <footer id="contact">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>NG Portfolio</h3>
+                    <p>An innovative blend of robust software engineering portfolio assets and sleek e-commerce systems capabilities.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> info@ngportfolio.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-890</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Tech Hub, Silicon Valley</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Help</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NG Portfolio. Designed with ❤️ by a Software Engineer.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
